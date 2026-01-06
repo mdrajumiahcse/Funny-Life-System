@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <title>Funny Life Control Panel 😄</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
   * {
     box-sizing: border-box;
@@ -11,51 +13,53 @@
 
   body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     background: linear-gradient(135deg, #667eea, #764ba2);
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: "Segoe UI", sans-serif;
+    padding: 10px;
   }
 
   .panel {
     background: #fff;
-    width: 380px;
-    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px 25px;
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.2);
   }
 
   h1 {
     text-align: center;
-    font-size: 22px;
+    font-size: 1.5rem;
     margin-bottom: 5px;
   }
 
   .subtitle {
     text-align: center;
     color: #777;
-    font-size: 14px;
-    margin-bottom: 25px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
   }
 
   .row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 18px 0;
+    margin: 15px 0;
   }
 
   .row span {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   /* Toggle Switch */
   .switch {
     position: relative;
-    width: 50px;
-    height: 26px;
+    width: 45px;
+    height: 24px;
   }
 
   .switch input {
@@ -76,8 +80,8 @@
   .slider:before {
     content: "";
     position: absolute;
-    height: 20px;
-    width: 20px;
+    height: 18px;
+    width: 18px;
     left: 3px;
     bottom: 3px;
     background: white;
@@ -90,17 +94,18 @@
   }
 
   input:checked + .slider:before {
-    transform: translateX(24px);
+    transform: translateX(21px);
   }
 
   .message {
-    margin-top: 25px;
-    padding: 15px;
+    margin-top: 20px;
+    padding: 12px;
     border-radius: 10px;
     background: #f4f6ff;
-    font-size: 15px;
+    font-size: 0.95rem;
     text-align: center;
     min-height: 60px;
+    word-wrap: break-word;
   }
 
   .warning {
@@ -111,6 +116,65 @@
   .success {
     color: #2d3436;
     font-weight: bold;
+  }
+
+  /* Footer copyright */
+  .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #fff;
+    margin-top: 15px;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 480px) {
+    .panel {
+      padding: 15px 20px;
+    }
+
+    .row span {
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+    }
+
+    .slider:before {
+      height: 16px;
+      width: 16px;
+    }
+
+    .switch {
+      width: 40px;
+      height: 22px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .panel {
+      padding: 12px 15px;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+    }
+
+    .row span {
+      font-size: 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+    }
+
+    .message {
+      font-size: 0.85rem;
+    }
   }
 </style>
 </head>
@@ -150,9 +214,7 @@
   </div>
 </div>
 
-
 <script>
-  // Funny message collections 😆
   const messages = {
     bike: [
       "🏍️ মোটরসাইকেল ON 🔥<br>🧘 শান্তি: <b>Server Not Found ❌</b><br>💍 বিয়ে: <b>Under High Risk 🚨</b>",
@@ -176,14 +238,12 @@
     ]
   };
 
-  // Random message picker 🎲
   function randomMessage(type) {
     const list = messages[type];
     const index = Math.floor(Math.random() * list.length);
     return list[index];
   }
 
-  // Main controller 🔧
   function control(type) {
     const messageBox = document.getElementById("messageBox");
     messageBox.innerHTML = randomMessage(type);
@@ -191,26 +251,52 @@
 </script>
 
 
+<!-- Footer -->
+<div class="footer-socket">
+  &copy; 2026 DTB. All rights reserved. Made with DTB
+</div>
 
-<!-- <script>
-  function control(type) {
-    let msg = "";
+<style>
+  /* Footer fixed bottom box */
+  .footer-socket {
+    font-size: 8px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
 
-    if (type === "biya") {
-      msg = "💍 বিয়ে ON করা হয়েছে!<br><span class='warning'>🧘 শান্তি এখন OFF 😭</span><br>🏍️ মোটরসাইকেল: LIMITED ACCESS 😆";
-    }
-
-    if (type === "shanti") {
-      msg = "🧘 শান্তি ON 😌<br><span class='warning'>🏍️ মোটরসাইকেল OFF!</span><br>💍 বিয়ে: Future Pending 😜";
-    }
-
-    if (type === "bike") {
-      msg = "🏍️ মোটরসাইকেল ON 🔥<br><span class='warning'>🧘 শান্তি OFF!</span><br>💍 বিয়ে: Risky Mode 😆";
-    }
-
-    document.getElementById("messageBox").innerHTML = msg;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    padding: 12px 0;
+    text-align: center;
+    font-family: "Segoe UI", sans-serif;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
   }
-</script> -->
+
+  /* Hover glow effect */
+  .footer-socket:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+    cursor: pointer;
+  }
+
+  /* Responsive text */
+  @media (max-width:480px) {
+    .footer-socket {
+      font-size: 0.85rem;
+      padding: 10px 0;
+    }
+  }
+
+  @media (max-width:360px) {
+    .footer-socket {
+      font-size: 0.75rem;
+      padding: 8px 0;
+    }
+  }
+</style>
+
 
 </body>
 </html>
